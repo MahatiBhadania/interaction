@@ -164,16 +164,146 @@ legend("top",
        lwd = 2, pch = 19, bg = "white", box.col = "darkgray", cex = 0.6)
 
 
+#########################################################################################################
+# NO2
+#########################################################################################################
 
-# Similarly Setting threshold for other pollutants
-#thrpm10   <- quantile(data$pm10_mean_ma, c(0.75, 0.95, 0.99), na.rm = TRUE)
-#print(thrpm10)
+# Setting NO2 cut-off threshold levels
 
-#thrno2   <- quantile(data$no2_mean_ma, c(0.25, 0.80, 0.99), na.rm = TRUE)
-#print(thrno2)
+thrno2low   <- quantile(data$no2_mean_ma, 0.25, na.rm = TRUE)
+print(thrno2low)
 
-#thrso2   <- quantile(data$so2_mean_ma, c(0.25, 0.95, 0.99), na.rm = TRUE)
-#print(thrso2)
+thrno2medium   <- quantile(data$no2_mean_ma, 0.80, na.rm = TRUE)
+print(thrno2medium)
 
-#thro3   <- quantile(data$o3_mean_ma, c(0.25, 0.95, 0.99), na.rm = TRUE)
-#print(thro3)
+thrno2high   <- quantile(data$no2_mean_ma, 0.99, na.rm = TRUE)
+print(thrno2high)
+
+#___________________________________________________________________________
+# Model 1: Low NO2
+#___________________________________________________________________________
+
+# Centering PM2.5 exactly at the 65th percentile 
+no2low <- data$no2_mean_ma - thrno2low
+
+# defining interaction term
+interactionlow <- cbtemp * no2low
+
+# fitting interaction in the model
+model <- glm(all ~ cbtemp + interactionlow + no2_mean_ma + spl + dow, 
+             family = quasipoisson(), 
+             data = data)
+
+pred <- crosspred(cbtemp, model, at = percentltemp, cen=ref_temp)
+
+rrtab <- data.frame(
+  RR     = pred$allRRfit,
+  ci.low = pred$allRRlow,
+  ci.hi  = pred$allRRhigh
+)
+# extracting RR at different temperature range
+summary(rrtab)
+head(rrtab)
+tail(rrtab)
+print(rrtab)
+# finding mmt at low NO2 levels mapped for full temp range 
+mmt_low  <- pred$predvar[which.min(pred$allRRfit)]
+min_rr_low  <- min(pred$allRRfit)
+print(paste("MMT Low NO2:", round(mmt_low, 2), "°C"))
+
+#___________________________________________________________________________
+# MODEL 2: Medium NO2
+#___________________________________________________________________________
+# Centering NO2 exactly at the 95th percentile 
+no2med <- data$no2_mean_ma - thrno2medium
+
+# defining interaction term
+interactionmed <- cbtemp * no2med
+
+# fitting interaction in the model
+model_med <- glm(all ~ cbtemp + interactionmed + no2_mean_ma + spl + dow, 
+                 data = data, family = quasipoisson())
+
+# predicting from model_med
+predmed <- crosspred(cbtemp, model_med, at = percentltemp, cen=ref_temp)
+
+rrtabmed <- data.frame(
+  RR     = predmed$allRRfit,
+  ci.low = predmed$allRRlow,
+  ci.hi  = predmed$allRRhigh
+)
+
+# extracting RR at different temperature range
+summary(rrtabmed)
+head(rrtabmed)
+tail(rrtabmed)
+print(rrtabmed)
+
+# finding mmt at medium NO2 levels mapped for full temp range 
+mmt_med  <- predmed$predvar[which.min(predmed$allRRfit)]
+min_rr_med  <- min(predmed$allRRfit)
+print(paste("MMT Medium NO2:", round(mmt_med, 2), "°C"))
+
+#___________________________________________________________________________
+# MODEL 3: High NO2
+#___________________________________________________________________________
+# Centering NO2 exactly at the 95th percentile 
+no2high <- data$no2_mean_ma - thrno2high
+
+# defining interaction term
+interactionhigh <- cbtemp * no2high
+
+# fitting interaction in the model
+model_high <- glm(all ~ cbtemp + interactionhigh + no2_mean_ma + spl + dow, 
+                  data = data, family = quasipoisson())
+
+# predicting from model_high
+predhigh <- crosspred(cbtemp, model_high, at = percentltemp, cen=ref_temp)
+
+rrtabhigh <- data.frame(
+  RR     = predhigh$allRRfit,
+  ci.low = predhigh$allRRlow,
+  ci.hi  = predhigh$allRRhigh
+)
+
+# extracting RR at different temperature range
+summary(rrtabhigh)
+head(rrtabhigh)
+tail(rrtabhigh)
+print(rrtabhigh)
+# finding mmt at high NO2 levels mapped for full temp range 
+mmt_high <- predhigh$predvar[which.min(predhigh$allRRfit)]
+min_rr_high <- min(predhigh$allRRfit)
+print(paste("MMT High NO2:", round(mmt_high, 1), "°C"))
+
+# ---------------------------------------------------------------------------
+# Plotting the Full Spectrum
+# ---------------------------------------------------------------------------
+plot(pred, "overall", ci = "n", 
+     ylim = c(0.85, 2.5), 
+     xlim = c(-3, 31), 
+     xlab = "Daily Mean Temperature (°C)", 
+     ylab = paste0("Relative Risk (Ref = ", ref_temp, "°C)"),
+     lwd = 2, col = "blue", xaxt = "n", 
+     main = "Joint effects of Temp & NO2 on All-Cause Mortality")
+axis(1, at = seq(-3, 31, by = 3))
+lines(predmed, "overall", ci = "n", lwd = 2, col = "darkorange")
+lines(predhigh, "overall", ci = "n", lwd = 2, col = "darkred")
+
+# adding points at the exact predicted MMTs
+points(mmt_low, min_rr_low, pch = 19, col = "blue", cex = 1.5)
+points(mmt_med, min_rr_med, pch = 19, col = "darkorange", cex = 1.5)
+points(mmt_high, min_rr_high, pch = 19, col = "darkred", cex = 1.5)
+
+# plotting reference line 
+abline(v = ref_temp, lty = 3, col = "black")
+text(x = ref_temp, y = 0.95, labels = "Reference", pos = 4, cex = 0.8, col = "black")
+
+legend("top", 
+       legend = c(paste0("Low NO2 (MMT: ", round(mmt_low, 1), "°C)"),
+                  paste0("Med NO2 (MMT: ", round(mmt_med, 1), "°C)"),
+                  paste0("High NO2 (MMT: ", round(mmt_high, 1), "°C)")),
+       col = c("blue", "darkorange", "darkred"), 
+       lwd = 2, pch = 19, bg = "white", box.col = "darkgray", cex = 0.6)
+
+
