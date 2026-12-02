@@ -175,12 +175,6 @@ axis(1, at = 1, labels = "Lag 0-1 Average")
 
 ################################################################################
 # OPTION TWO:USING NON-LINEAR TEMPERATURES FUNCTION
-# DOUTB: Currently, model uses original mean and not the moving averages of pollutants
-# so should I use moving average or mean (remember to ask)
-# My take: Observation shows that tmean crossbasis is seemed to dominate the results and produces very different
-# results compared to tmean. Also, I also wondering whether pollution cross-basis for it with fun(lin)
-# along with temp crossbasis rather than ns, will that generate more robust picture?
-# a bit of a confusion here is that how do we understand what to use, is it a judgement call or is it based on the data/literature?
 ################################################################################
 
 #---------------------------------------------------------------------------------
@@ -316,15 +310,7 @@ abline(h = 1, lty = 2, col = "grey50")
 arrows(x0 = 1, y0 = esto3[, "lower"], x1 = 1, y1 = esto3[, "upper"], 
        angle = 90, code = 3, length = 0.1, lwd = 1.9)
 axis(1, at = 1, labels = "Lag 0-1 Average")
-#---------------------------------------------------------------------------------
-#---------------------------------------------------------------------------------
-# OVERALL INTERPRETATION
-# Using moving average and tmean as confounder= With respect to pollutants: PM2.5, PM10, NO2, SO2 
-# there was some evidence that mortality risk is associated with these pollutants
-# Using direct mean pollutant values and non-linear temp cross-basis as confounder= showed none
-# of the pollutant seemed to be associated with mortality when non-linear temps is controlled
-# suggesting temperature drives mortality risk rather than pollutants, which seemed limiting
-#---------------------------------------------------------------------------------
+
 #---------------------------------------------------------------------------------
 
 plot_er_curve_shaded <- function(model, var_name, title, color, dataset) {
