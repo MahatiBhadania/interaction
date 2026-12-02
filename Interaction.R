@@ -1,7 +1,7 @@
 
 #####################################################################################
 # Interaction or Synergistic effects of temperature-pollution on all-cause mortality
-# Analysed on full temperature range and not on P75 to P99
+# Option 02: Based on different quantile levels --> Analysed on full temperature range and not on P75 to P99
 # unidirectional only 
 ######################################################################################
 
@@ -15,12 +15,6 @@
 # SO2	= 0 – 40 μg/m³,	41 – 125 μg/m³,	> 125 μg/m³, 	Percentiles in dataset -> whole dataset is low SO2 levels, so set std: 25, 75, 99
 #======================================================================================================================================================== 
 
-
-######################################################################################
-# Testing interaction for PM2.5 only by centering at low, medium and high levels 
-# based on different quantile levels
-# unidirectional only 
-######################################################################################
 
 # setting increasing percentile for temperature range
 #percentltemp <- quantile(data$tmean,c(75,90:100)/100,na.rm=T)
