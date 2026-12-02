@@ -14,19 +14,8 @@
 # O3	= 0 – 100 μg/m³,	101 – 120 μg/m³,	> 120 μg/m³: Percentiles in dataset -> whole dataset is low o3 levels, so set std: 25, 75, 99
 # SO2	= 0 – 40 μg/m³,	41 – 125 μg/m³,	> 125 μg/m³, 	Percentiles in dataset -> whole dataset is low SO2 levels, so set std: 25, 75, 99
 #======================================================================================================================================================== 
+# Setting NO2 cut-off threshold levels
 
-
-# setting increasing percentile for temperature range
-#percentltemp <- quantile(data$tmean,c(75,90:100)/100,na.rm=T)
-percentltemp <- seq(-3, 31, by = 0.1)
-
-
-# setting the reference temperature at 75th percentile for plotting
-ref_temp <- mmt
-print(ref_temp)
-
-# Defining individual threshold for pm2.5 at all three levels
-# as done in the TS practical session (referred to the R file I had)
 thrno2low   <- quantile(data$no2_mean_ma, 0.25, na.rm = TRUE)
 print(thrno2low)
 
@@ -63,7 +52,7 @@ summary(rrtab)
 head(rrtab)
 tail(rrtab)
 print(rrtab)
-# finding mmt at low PM10 levels mapped for full temp range 
+# finding mmt at low NO2 levels mapped for full temp range 
 mmt_low  <- pred$predvar[which.min(pred$allRRfit)]
 min_rr_low  <- min(pred$allRRfit)
 print(paste("MMT Low NO2:", round(mmt_low, 2), "°C"))
@@ -96,15 +85,15 @@ head(rrtabmed)
 tail(rrtabmed)
 print(rrtabmed)
 
-# finding mmt at medium PM10 levels mapped for full temp range 
+# finding mmt at medium NO2 levels mapped for full temp range 
 mmt_med  <- predmed$predvar[which.min(predmed$allRRfit)]
 min_rr_med  <- min(predmed$allRRfit)
 print(paste("MMT Medium NO2:", round(mmt_med, 2), "°C"))
 
 #___________________________________________________________________________
-# MODEL 3: High PM2.5
+# MODEL 3: High NO2
 #___________________________________________________________________________
-# Centering PM2.5 exactly at the 95th percentile 
+# Centering NO2 exactly at the 95th percentile 
 no2high <- data$no2_mean_ma - thrno2high
 
 # defining interaction term
@@ -128,7 +117,7 @@ summary(rrtabhigh)
 head(rrtabhigh)
 tail(rrtabhigh)
 print(rrtabhigh)
-# finding mmt at high PM10 levels mapped for full temp range 
+# finding mmt at high NO2 levels mapped for full temp range 
 mmt_high <- predhigh$predvar[which.min(predhigh$allRRfit)]
 min_rr_high <- min(predhigh$allRRfit)
 print(paste("MMT High NO2:", round(mmt_high, 1), "°C"))
