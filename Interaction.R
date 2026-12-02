@@ -169,25 +169,9 @@ legend("top",
        col = c("blue", "darkorange", "darkred"), 
        lwd = 2, pch = 19, bg = "white", box.col = "darkgray", cex = 0.6)
 
-#___________________________________________________________________________
-# Interpretation
-#___________________________________________________________________________
-# Cold Effect (at -3°C) is Stable: extreme cold effect at -3°C, RR is remarkably similar across all three models:
-# Low PM2.5: RR = 2.31 (95% CI: 1.96 - 2.72), Medium PM2.5: RR = 2.23 (95% CI: 1.74 - 2.86), 
-# High PM2.5: RR = 2.18 (95% CI: 1.53 - 3.11)
-# This stability indicates that extreme cold is a massive driver of mortality in Rome on its own, and 
-# the concurrent level of PM2.5 does not drastically modify that risk.
-
-# Heat Effect (at 31°C) Shows Clear Interaction: extreme heat effect at 31°C, we see the interaction
-# effect clearly emerging: Low PM2.5: RR = 1.56 (95% CI: 1.30 - 1.87), Medium PM2.5: RR = 1.85 (95% CI: 0.91 - 3.75)
-# High PM2.5: RR = 2.07 (95% CI: 0.69 - 6.15)
-# As PM2.5 levels rise from Low to High, the mortality risk associated with extreme heat (31°C) jumps from 1.56 to 2.07. 
-# This suggests a synergistic effect during summer heatwaves—the combination of severe heat and high particulate matter
-# puts significantly more physiological strain on the population than heat alone.
-########################################################
 
 
-# Setting threshold for other pollutants
+# Similarly Setting threshold for other pollutants
 #thrpm10   <- quantile(data$pm10_mean_ma, c(0.75, 0.95, 0.99), na.rm = TRUE)
 #print(thrpm10)
 
