@@ -1,4 +1,10 @@
 
+#####################################################################################
+# Interaction effects of temperature-pollution on all-cause mortality
+# Method 02
+# unidirectional only 
+######################################################################################
+
 
 # Setting up Temperature Strata 
 tmean_updated <- quantile(data$tmean, probs = c(0, 0.05, 0.25, 0.75, 0.90, 0.95, 0.99), na.rm = TRUE)
